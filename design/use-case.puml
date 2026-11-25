@@ -1,0 +1,240 @@
+@startuml 课程学习笔记协同与智能摘要平台-用例图
+!theme plain
+left to right direction
+skinparam linetype ortho
+skinparam nodesep 15
+skinparam ranksep 25
+
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #5C6B85
+
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #2C3E66
+  FontColor #1F2A44
+}
+skinparam usecase {
+  BackgroundColor #EDF3FF
+  BorderColor #4C6EF5
+  FontColor #1F2A44
+}
+skinparam package {
+  BackgroundColor #FAFBFE
+  BorderColor #C7D2E5
+  FontColor #33415C
+}
+skinparam rectangle {
+  BackgroundColor #F4F7FC
+  BorderColor #7D8CA8
+}
+skinparam note {
+  BackgroundColor #FFF8E6
+  BorderColor #D9B400
+}
+
+title 课程学习笔记协同与智能摘要平台 —— 用例图（对应 proposal.md v1.1）
+
+' ============ 参与者（proposal.md §3.1 / §3.3） ============
+actor "用户" as User
+actor "系统管理员" as Admin
+actor "大模型服务" as LLM <<外部系统>>
+
+rectangle "课程学习笔记协同与智能摘要平台" {
+
+  ' ---------- §3.2-1 账号与权限 ----------
+  package "1. 账号与权限" {
+    usecase "注册账号" as UC_REGISTER
+    usecase "登录 / 登出（JWT 登录态）" as UC_LOGIN
+    usecase "维护个人中心资料" as UC_PROFILE
+    usecase "角色与数据权限校验" as UC_AUTHZ
+  }
+
+  ' ---------- §3.2-2 课程组织 ----------
+  package "2. 课程组织" {
+    usecase "创建课程" as UC_COURSE_CREATE
+    usecase "通过邀请码 / 链接加入课程" as UC_COURSE_JOIN
+    usecase "管理章节目录" as UC_CHAPTER
+    usecase "管理课程成员与角色" as UC_MEMBER
+    usecase "上传课程资料" as UC_MATERIAL_UPLOAD
+    usecase "预览课程资料" as UC_MATERIAL_PREVIEW
+  }
+
+  ' ---------- §3.2-3 笔记编辑 ----------
+  package "3. 笔记编辑" {
+    usecase "新建 / 编辑笔记\n（富文本与 Markdown 双模式）" as UC_NOTE_EDIT
+    usecase "插入图片 / 链接 / 表格 /\n代码块 / LaTeX 公式 / 附件" as UC_NOTE_INSERT
+    usecase "自动保存与草稿恢复" as UC_AUTOSAVE
+    usecase "管理标签" as UC_TAG
+    usecase "删除与恢复笔记（回收站）" as UC_RECYCLE
+  }
+
+  ' ---------- §3.2-4 实时协同 ----------
+  package "4. 实时协同" {
+    usecase "协同编辑笔记\n（冲突自动合并）" as UC_COLLAB
+    usecase "查看在线成员 / 光标与选区" as UC_PRESENCE
+    usecase "授权协作者" as UC_INVITE
+    usecase "断线重连" as UC_RECONNECT
+  }
+
+  ' ---------- §3.2-5 版本与协作交流 ----------
+  package "5. 版本与协作交流" {
+    usecase "创建版本快照（定时 / 手动）" as UC_SNAPSHOT
+    usecase "查看版本列表" as UC_VERSION_LIST
+    usecase "对比版本差异" as UC_DIFF
+    usecase "回滚版本" as UC_ROLLBACK
+    usecase "设置笔记可见性\n（私有 / 课程可见 / 指定成员 / 公开只读）" as UC_SHARE
+    usecase "评论与回复" as UC_COMMENT
+    usecase "段落批注" as UC_ANNOTATE
+    usecase "@提及成员" as UC_MENTION
+    usecase "收藏笔记" as UC_FAVORITE
+  }
+
+  ' ---------- §3.2-6 智能摘要 ----------
+  package "6. 智能摘要" {
+    usecase "生成单篇摘要\n（概述 + 要点 + 关键词，可选风格与长度）" as UC_SUMMARY
+    usecase "关键词与标签建议" as UC_KEYWORD
+    usecase "生成章节 / 课程聚合综述（带来源）" as UC_SYNTHESIS
+    usecase "生成思维导图 / 大纲" as UC_MINDMAP
+    usecase "生成复习卡片 / 自测题" as UC_CARDS
+    usecase "采纳 / 编辑 AI 生成内容" as UC_ADOPT
+  }
+
+  ' ---------- §3.2-7 智能问答 ----------
+  package "7. 智能问答" {
+    usecase "基于课程笔记提问（RAG，流式返回）" as UC_QA
+    usecase "检索相关笔记片段" as UC_RETRIEVE
+    usecase "查看回答原文引用并跳转" as UC_CITE
+  }
+
+  ' ---------- §3.2-8 AI 治理 ----------
+  package "8. AI 治理" {
+    usecase "查看 AI 任务进度" as UC_TASK
+    usecase "查看 AI 用量与配额" as UC_QUOTA
+  }
+
+  ' ---------- §3.2-9 检索与消息 ----------
+  package "9. 检索与消息" {
+    usecase "全文搜索与筛选笔记" as UC_SEARCH
+    usecase "查看站内通知" as UC_NOTIFY
+  }
+
+  ' ---------- §3.2-10 学习统计 ----------
+  package "10. 学习统计" {
+    usecase "查看个人学习统计" as UC_STAT_SELF
+    usecase "查看课程统计与贡献排行（脱敏）" as UC_STAT_COURSE
+  }
+
+  ' ---------- §3.2-11 管理后台 ----------
+  package "11. 管理后台" {
+    usecase "管理用户" as UC_ADMIN_USER
+    usecase "审核 / 下架内容" as UC_ADMIN_CONTENT
+    usecase "配置 AI 模型与配额" as UC_ADMIN_AI
+    usecase "查看 AI 用量统计" as UC_ADMIN_USAGE
+    usecase "管理系统参数" as UC_ADMIN_CONFIG
+    usecase "查看审计日志" as UC_ADMIN_AUDIT
+  }
+
+  ' ---------- §3.2-12 部署运维 ----------
+  package "12. 部署运维" {
+    usecase "Docker 化一键部署与配置外置" as UC_DEPLOY
+    usecase "执行数据库迁移" as UC_MIGRATE
+    usecase "查看监控与日志" as UC_MONITOR
+  }
+}
+
+' ============ 参与者与用例的关联 ============
+' ---------- 用户（§3.1：创建课程与笔记、加入课程、协同编辑被授权笔记、评论、使用 AI 功能） ----------
+User --> UC_REGISTER
+User --> UC_LOGIN
+User --> UC_PROFILE
+User --> UC_COURSE_CREATE
+User --> UC_COURSE_JOIN
+User --> UC_CHAPTER
+User --> UC_MEMBER
+User --> UC_MATERIAL_UPLOAD
+User --> UC_MATERIAL_PREVIEW
+User --> UC_NOTE_EDIT
+User --> UC_AUTOSAVE
+User --> UC_TAG
+User --> UC_RECYCLE
+User --> UC_COLLAB
+User --> UC_PRESENCE
+User --> UC_INVITE
+User --> UC_SNAPSHOT
+User --> UC_VERSION_LIST
+User --> UC_DIFF
+User --> UC_ROLLBACK
+User --> UC_SHARE
+User --> UC_COMMENT
+User --> UC_MENTION
+User --> UC_FAVORITE
+User --> UC_SUMMARY
+User --> UC_KEYWORD
+User --> UC_SYNTHESIS
+User --> UC_MINDMAP
+User --> UC_CARDS
+User --> UC_ADOPT
+User --> UC_QA
+User --> UC_CITE
+User --> UC_TASK
+User --> UC_QUOTA
+User --> UC_SEARCH
+User --> UC_NOTIFY
+User --> UC_STAT_SELF
+User --> UC_STAT_COURSE
+
+' ---------- 系统管理员（§3.1：用户管理、内容审核、AI 配额与系统配置、审计日志；§3.2-12 部署运维） ----------
+Admin --> UC_ADMIN_USER
+Admin --> UC_ADMIN_CONTENT
+Admin --> UC_ADMIN_AI
+Admin --> UC_ADMIN_USAGE
+Admin --> UC_ADMIN_CONFIG
+Admin --> UC_ADMIN_AUDIT
+Admin --> UC_DEPLOY
+Admin --> UC_MIGRATE
+Admin --> UC_MONITOR
+
+' ---------- 大模型服务（Q2：OpenAI 兼容协议，可配置切换） ----------
+LLM --> UC_SUMMARY
+LLM --> UC_KEYWORD
+LLM --> UC_SYNTHESIS
+LLM --> UC_MINDMAP
+LLM --> UC_CARDS
+LLM --> UC_QA
+LLM --> UC_ADMIN_AI
+
+' ============ 包含关系（<<include>>） ============
+UC_COLLAB ..> UC_NOTE_EDIT : <<include>>
+UC_DIFF ..> UC_VERSION_LIST : <<include>>
+UC_ROLLBACK ..> UC_VERSION_LIST : <<include>>
+UC_SYNTHESIS ..> UC_SUMMARY : <<include>>
+UC_QA ..> UC_RETRIEVE : <<include>>
+UC_QA ..> UC_CITE : <<include>>
+UC_NOTE_EDIT ..> UC_AUTHZ : <<include>>
+UC_COLLAB ..> UC_AUTHZ : <<include>>
+UC_SEARCH ..> UC_AUTHZ : <<include>>
+UC_QA ..> UC_AUTHZ : <<include>>
+UC_MATERIAL_PREVIEW ..> UC_AUTHZ : <<include>>
+
+' ============ 扩展关系（<<extend>>） ============
+UC_NOTE_EDIT <.. UC_NOTE_INSERT : <<extend>>
+UC_COLLAB <.. UC_RECONNECT : <<extend>>
+UC_COMMENT <.. UC_ANNOTATE : <<extend>>
+UC_COMMENT <.. UC_MENTION : <<extend>>
+UC_SUMMARY <.. UC_ADOPT : <<extend>>
+UC_MINDMAP <.. UC_ADOPT : <<extend>>
+UC_CARDS <.. UC_ADOPT : <<extend>>
+UC_TAG <.. UC_KEYWORD : <<extend>>
+
+legend bottom
+  |= 说明 |= 内容 |
+  | 范围外（§3.3） | 教师端 / 助教角色 / 作业布置与批改 / 成绩管理 / 课程审核 / 点名签到；移动端原生 App；课堂录音转写（ASR）与音视频直播；教务系统与统一身份认证对接；笔记市场、付费内容、跨校社交、离线编辑、端到端加密 |
+  | AI 治理内部机制（§3.2-8） | 结果缓存与过期标记、内容安全过滤、调用日志记录、服务不可用降级——由平台内部自动执行，不构成独立用户用例 |
+  | 笔记可见性（§3.1） | PRIVATE（仅作者）/ COURSE（课程成员可读）/ SELECTED（指定成员可读写）/ PUBLIC（任何人只读） |
+  | 待确认假设（§3.4） | Q1 允许公开注册 + 邀请码加入课程；Q2 使用 OpenAI 兼容协议的国内模型服务并可配置切换；Q4 v1.0 仅中文 |
+endlegend
+
+@enduml
