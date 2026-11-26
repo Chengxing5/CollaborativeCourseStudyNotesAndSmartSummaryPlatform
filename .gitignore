@@ -1,0 +1,23 @@
+# Java / Maven
+backend/target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Node
+node_modules/
+frontend/dist/
+collab/node_modules/
+*.tsbuildinfo
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# 运行与环境
+.env
+logs/
+*.log
+data/

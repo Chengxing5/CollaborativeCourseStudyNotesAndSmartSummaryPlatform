@@ -1,0 +1,81 @@
+:root {
+  --brand: #4c6ef5;
+  --brand-dark: #2c3e66;
+  --bg: #f5f7fb;
+  --text: #1f2a44;
+  --muted: #5c6b85;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.page {
+  padding: 24px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ai-output {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  background: #fff;
+  border: 1px solid #e4e9f2;
+  border-radius: 8px;
+  padding: 12px;
+  max-height: 420px;
+  overflow: auto;
+}
+
+.note-content {
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+@media (max-width: 720px) {
+  .page {
+    padding: 12px;
+  }
+}

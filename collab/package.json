@@ -1,0 +1,19 @@
+{
+  "name": "notes-collab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "课程学习笔记协同服务（Yjs / Hocuspocus）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js"
+  },
+  "dependencies": {
+    "@hocuspocus/server": "^2.15.0",
+    "ioredis": "^5.4.1",
+    "jsonwebtoken": "^9.0.2",
+    "yjs": "^13.6.20"
+  }
+}

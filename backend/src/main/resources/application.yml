@@ -1,0 +1,94 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: notes-platform
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DB:notes}?useUnicode=true&characterEncoding=utf8mb4&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 4
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 3s
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 60MB
+  jackson:
+    default-property-inclusion: non_null
+
+app:
+  worker:
+    enabled: ${WORKER_ENABLED:true}
+  scheduler:
+    enabled: ${SCHEDULER_ENABLED:true}
+  jwt:
+    secret: ${JWT_SECRET:change-me-please-this-is-a-32-byte-secret!!}
+    access-hours: 2
+    refresh-days: 7
+    collab-token-seconds: 60
+  minio:
+    endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+    access-key: ${MINIO_ACCESS_KEY:minioadmin}
+    secret-key: ${MINIO_SECRET_KEY:minioadmin}
+    bucket-avatars: ${MINIO_BUCKET_AVATARS:avatars}
+    bucket-assets: ${MINIO_BUCKET_ASSETS:note-assets}
+    bucket-materials: ${MINIO_BUCKET_MATERIALS:materials}
+    presign-seconds: 300
+  ai:
+    provider: ${AI_PROVIDER:openai-compatible}
+    base-url: ${AI_BASE_URL:https://api.example.com/v1}
+    api-key: ${AI_API_KEY:}
+    chat-model: ${AI_CHAT_MODEL:qwen-plus}
+    embedding-model: ${AI_EMBEDDING_MODEL:text-embedding-v3}
+    timeout-seconds: 120
+    max-retries: 3
+    prompt-version: ${AI_PROMPT_VERSION:v1}
+    summary-cache-days: 7
+  vector:
+    enabled: ${VECTOR_ENABLED:true}
+    url: jdbc:postgresql://${PG_HOST:localhost}:${PG_PORT:5432}/${PG_DB:notes_vec}
+    username: ${PG_USER:postgres}
+    password: ${PG_PASSWORD:postgres}
+    dimension: ${EMBEDDING_DIM:1024}
+    top-k: 8
+  collab:
+    internal-url: ${COLLAB_INTERNAL_URL:http://collab:1234}
+    internal-token: ${INTERNAL_TOKEN:dev-internal-token}
+    snapshot-idle-seconds: 30
+    snapshot-update-threshold: 500
+    max-participants: 20
+  quotas:
+    daily-summary: ${QUOTA_DAILY_SUMMARY:50}
+    daily-qa: ${QUOTA_DAILY_QA:100}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when-authorized
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
